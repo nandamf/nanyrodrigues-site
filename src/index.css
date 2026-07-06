@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 44 33% 97%;
+    --foreground: 15 18% 15%;
+    --card: 44 33% 97%;
+    --card-foreground: 15 18% 15%;
+    --popover: 44 33% 97%;
+    --popover-foreground: 15 18% 15%;
+    --primary: 0 83% 30%;
+    --primary-foreground: 44 33% 97%;
+    --secondary: 30 20% 90%;
+    --secondary-foreground: 15 18% 15%;
+    --muted: 30 20% 92%;
+    --muted-foreground: 20 12% 40%;
+    --accent: 22 30% 76%;
+    --accent-foreground: 15 18% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 18% 85%;
+    --input: 30 18% 85%;
+    --ring: 0 83% 30%;
+    --radius: 0.25rem;
+    --font-heading: 'DM Serif Display', serif;
+    --font-body: 'Lora', serif;
+    --font-display: 'DM Serif Display', serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    line-height: 1.1;
+    font-weight: 400;
+  }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #8C0D0D;
+    outline-offset: 4px;
+  }
+}
+
+@layer utilities {
+  .drop-cap::first-letter {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    line-height: 0.8;
+    float: left;
+    padding-right: 0.75rem;
+    margin-top: 0.35rem;
+    color: #8C0D0D;
+  }
+  .text-terracotta { color: #B38B71; }
+  .bg-alabaster { background-color: #FAF9F6; }
+  .bg-warm-linen { background-color: #F2EEE9; }
+  .bg-umber { background-color: #2D2422; }
+  .text-wine { color: #8C0D0D; }
+  .bg-wine { background-color: #8C0D0D; }
+}
