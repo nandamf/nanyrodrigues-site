@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import PageHeader from '@/components/store/PageHeader';
-import { produtos } from '@/data/produtos';
 import { useCart } from '@/lib/CartContext';
 
 const brl = (n) => `R$ ${Number(n).toFixed(2).replace('.', ',')}`;
@@ -9,7 +8,32 @@ const brl = (n) => `R$ ${Number(n).toFixed(2).replace('.', ',')}`;
 export default function Product() {
   const { id } = useParams();
   const { addItem } = useCart();
-  const product = produtos.find((p) => String(p.id) === String(id));
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    fetch(`/api/products/${id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled) setProduct(data);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="pb-24">
+        <PageHeader eyebrow="Loja" title="Carregando…" />
+      </div>
+    );
+  }
 
   if (!product) {
     return (

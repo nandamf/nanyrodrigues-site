@@ -1,18 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import PageHeader from '@/components/store/PageHeader';
 import ProductCard from '@/components/store/ProductCard';
-import { produtos } from '@/data/produtos';
 
 export default function Loja() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simula um pequeno atraso de carregamento
-    setTimeout(() => {
-      setItems(produtos);
-      setLoading(false);
-    }, 200);
+    let cancelled = false;
+    fetch('/api/products')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) setItems(data);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (

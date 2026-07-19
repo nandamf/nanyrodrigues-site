@@ -1,43 +1,18 @@
 import React from 'react';
 import { X, Minus, Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '@/lib/CartContext';
 
 const brl = (n) => `R$ ${Number(n).toFixed(2).replace('.', ',')}`;
 
 export default function MiniCart() {
   const { items, isOpen, setIsOpen, updateQty, removeItem, total } = useCart();
+  const navigate = useNavigate();
 
-  const handleCheckout = async () => {
-    if (items.length === 0) {
-      window.alert('Adicione produtos ao carrinho antes de finalizar a compra.');
-      return;
-    }
-
-    try {
-      const response = await fetch('http://localhost:3001/api/create_preference', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          items: items.map((item) => ({
-            title: item.name || item.title,
-            quantity: item.qty || 1,
-            unit_price: Number(item.price || 0)
-          }))
-        })
-      });
-
-      const data = await response.json();
-
-      if (!data.init_point) {
-        throw new Error(data.error || 'Não foi possível criar o pagamento.');
-      }
-
-      window.location.href = data.init_point;
-    } catch (error) {
-      window.alert(error.message || 'Não foi possível iniciar o pagamento.');
-    }
+  const handleCheckout = () => {
+    if (items.length === 0) return;
+    setIsOpen(false);
+    navigate('/finalizar');
   };
 
   return (

@@ -27,6 +27,8 @@ export function CartProvider({ children }) {
 
   const removeItem = (id) => setItems((prev) => prev.filter((i) => i.id !== id));
 
+  const clear = () => setItems([]);
+
   const updateQty = (id, qty) => {
     if (qty <= 0) return removeItem(id);
     setItems((prev) => prev.map((i) => (i.id === id ? { ...i, qty } : i)));
@@ -40,7 +42,7 @@ export function CartProvider({ children }) {
   }, [items]);
 
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, updateQty, count, total, isOpen, setIsOpen }}>
+    <CartContext.Provider value={{ items, addItem, removeItem, updateQty, clear, count, total, isOpen, setIsOpen }}>
       {children}
     </CartContext.Provider>
   );

@@ -2,33 +2,21 @@
 
 ## Project Context
 
-This is a Base44 app repository. Treat it as user-owned application code, keep changes focused on the user's request, and preserve existing project conventions.
+Site da Nany Rodrigues: landing page + loja (terapias e produtos). Este projeto **não depende mais do Base44** — o app foi desacoplado do backend Base44; frontend e backend agora são código próprio deste repositório.
 
-Start with `README.md` for local setup, environment variables, and publish workflow.
-
-## Base44 References
-
-- CLI overview: https://docs.base44.com/developers/references/cli/get-started/overview.md
-- Agent skills: https://docs.base44.com/developers/backend/overview/skills.md
-
-If your agent supports Agent Skills, install or update Base44 skills before Base44-specific work:
-
-```bash
-npx skills add base44/skills
-```
+Start with `README.md` for local setup, environment variables, and the deploy workflow (Hostinger).
 
 ## Key Files
 
-- `src/`: frontend application source.
-- `src/api/base44Client.js`: frontend Base44 SDK client.
-- `vite.config.js`: Vite config and Base44 Vite plugin setup.
-- `.env.local`: local-only environment values; never commit secrets.
+- `src/`: frontend application source (React + Vite).
+- `server/`: backend Express próprio — auth de admin (sessão + bcrypt), produtos, checkout (SumUp), pedidos, webhooks. Banco SQLite em `data/app.db` (gitignored — nunca commitar).
+- `vite.config.js`: Vite config; em dev, faz proxy de `/api/*` para `http://localhost:3001` (o backend).
+- `.env.local`: valores locais/segredos; nunca commitar.
 
 ## Working Notes
 
-- Use `base44 dev` as the default local development command when you need the local Base44 backend. It can run the backend and frontend together.
-- When docs or code mention the frontend being started automatically, that usually means the Base44 project config includes `site.serveCommand`, for example `"serveCommand": "npm run dev"` in `base44/config.jsonc`.
-- Use `npm run dev` only for frontend-only work against the hosted Base44 backend.
-- Prefer the existing Base44 CLI workflow over adding new npm scripts for Base44-specific tasks.
-- Reuse the existing SDK client and Vite plugin patterns before adding new Base44 integration paths.
-- Run the relevant checks from `package.json` before finishing code changes.
+- Rodar localmente: `npm run server` (backend) + `npm run dev` (frontend) em terminais separados.
+- Build de produção: `npm run build` gera `dist/`; `npm start` sobe o Express, que serve a API e os arquivos estáticos do `dist/`.
+- Login existe só para a administradora (`/login`, painel em `/admin`); não há contas de cliente.
+- Preço de checkout é sempre recalculado no servidor a partir do banco — nunca confiar em preço vindo do cliente.
+- Rodar `npm run lint` e `npm run typecheck` antes de finalizar mudanças.
