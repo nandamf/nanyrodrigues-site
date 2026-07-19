@@ -10,22 +10,33 @@ export default function Home() {
       <Hero />
 
       <EditorialSection
-        eyebrow="Boas-vindas"
-        image="/images/editorial-boas-vindas.png"
+        eyebrow="Boas-Vindas"
+        image="/images/nany-ro.jpeg"
         title="Bem-Vinda(o) ao nosso espaço!"
-        text="Aqui, o movimento e a quietude convivem em harmonia. Criamos um santuário onde cada gesto é um convite à presença e cada respiro, um retorno a si. Seja para dançar, curar ou simplesmente ser, este é o seu lugar."
+        text="Por aqui, você encontrará um universo onde a dança e as terapias alternativas se unem em uma jornada de bem-estar integral. Acredito profundamente que um corpo integrado, nutrido pelo autoconhecimento, conectado à energia e espiritualidade, e em constante movimento, é a chave para uma vida plena e vibrante."
+        bottomText="Se você busca expressar sua essência através da dança, encontrar equilíbrio e cura com as terapias holísticas, ou simplesmente explorar a profunda conexão entre corpo, mente e espírito, você está no lugar certo!
+
+      Explore, sinta-se à vontade e descubra como o movimento e a energia podem transformar sua jornada."
       />
 
       <div className="w-full h-px bg-[#e6e0d8]" />
 
       <EditorialSection
-        reverse
         eyebrow="Modalidades"
-        image="/images/editorial-modalidades.png"
-        title="A dança como caminho"
-        text="Do contemporâneo à dança de raiz, cada modalidade é uma linguagem do corpo. Oferecemos aulas e eventos que celebram a expressão livre, o ritmo e a conexão — para todos os níveis e todos os corpos."
+        image="/images/danca.png"
+        title="Tudo sobre dança!"
+        text="Aqui você vai encontrar aulas de dança de salão e dança do ventre, em turmas, pacotes particulares, horários e locais. Também vai encontrar a agenda de eventos!"
         ctaLabel="Quero saber mais!"
         ctaTo="/danca"
+      />
+
+      <EditorialSection
+        image="/images/terapiaalternativa.png"
+        eyebrow="Modalidades"
+        title="Terapias alternativas"
+        text="Reiki, radiestesia, radiônica, divórcio energético e muitas outras terapias alternativas voltadas para o seu autoconhecimento e evolução."
+        ctaLabel="Quero saber mais!"
+        ctaTo="/terapias"
       />
 
       <BioSection />

@@ -4,9 +4,10 @@ import { Menu, X } from 'lucide-react';
 import CartButton from './CartButton';
 
 const links = [
-  { label: 'Início', to: '/' },
+  { label: 'Que bom, que você chegou!', to: '/' },
   { label: 'Terapias Alternativas', to: '/terapias' },
   { label: 'Dança e Eventos', to: '/danca' },
+  { label: 'AproprieSi!', to: '/apropriesi' },
   { label: 'Loja', to: '/loja' },
   { label: 'Fale Conosco', to: '/contato' },
 ];
@@ -21,8 +22,11 @@ export default function Header() {
     <>
       <header className="fixed top-0 inset-x-0 z-40 h-[64px] backdrop-blur-xl bg-[#FAF9F6]/70 border-b border-[#e6e0d8]">
         <div className="max-w-7xl mx-auto h-full px-5 md:px-10 flex items-center justify-between">
-          <Link to="/" className="font-heading text-xl md:text-2xl text-[#2D2422] tracking-tight leading-none">
-            Sanctuary<span className="text-wine">.</span>
+          <Link
+            to="/"
+            className="font-heading text-xl md:text-2xl text-wine tracking-tight leading-none"
+          >
+            Nany Rodrigues<span className="text-wine">.</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
@@ -55,7 +59,9 @@ export default function Header() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 bg-[#B38B71] flex flex-col animate-in fade-in duration-300">
           <div className="h-[64px] px-5 flex items-center justify-between">
-            <span className="font-heading text-2xl text-[#FAF9F6]">Sanctuary.</span>
+           <span className="font-heading text-2xl text-[#FAF9F6]">
+              Nany Rodrigues<span className="text-[#FAF9F6]">.</span>
+            </span>
             <button
               className="w-11 h-11 flex items-center justify-center text-[#FAF9F6]"
               onClick={() => setMobileOpen(false)}

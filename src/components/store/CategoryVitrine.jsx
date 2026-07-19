@@ -6,14 +6,14 @@ const cards = [
     to: '/terapias',
     title: 'Terapias',
     subtitle: 'Cura holística e equilíbrio',
-    image: '/images/vitrine-terapias.png',
+    image: '/images/terapia3.png',
     tall: true,
   },
   {
     to: '/danca',
     title: 'Aulas de Dança',
     subtitle: 'Movimento e expressão',
-    image: '/images/vitrine-danca.png',
+    image: '/images/auladanca.jpeg',
     tall: false,
   },
 ];
@@ -32,7 +32,7 @@ export default function CategoryVitrine() {
             to={c.to}
             className="group relative overflow-hidden rounded-sm bg-[#FAF9F6] transition-colors hover:bg-[#B38B71]/10"
           >
-            <div className={`overflow-hidden ${c.tall ? 'aspect-[4/5]' : 'aspect-[4/5] md:aspect-[16/12]'}`}>
+            <div className={`overflow-hidden ${c.tall ? 'aspect-[4/5]' : 'aspect-[4/5] md:aspect-[4/5]'}`}>
               <img
                 src={c.image}
                 alt={c.title}

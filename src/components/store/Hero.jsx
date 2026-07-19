@@ -3,21 +3,21 @@ import { Link } from 'react-router-dom';
 
 const slides = [
   {
-    image: '/images/hero-danca.png',
+    image: '/images/hero-danca.jpeg',
     title: 'Aulas de Dança!',
     subtitle: 'Movimento é a linguagem da alma!',
     to: '/danca',
   },
   {
-    image: '/images/hero-terapias.png',
+    image: '/images/terapias.jpg',
     title: 'Terapias que Curam',
     subtitle: 'Reencontre seu equilíbrio interior.',
     to: '/terapias',
   },
   {
-    image: '/images/hero-espaco.png',
-    title: 'Nosso Espaço',
-    subtitle: 'Um santuário para corpo e espírito.',
+    image: 'images/apropriese.png',
+    title: 'AproprieSi',
+    subtitle: 'O Despertar Consciente da Força Original Femenina.',
     to: '/loja',
   },
 ];
