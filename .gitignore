@@ -16,6 +16,9 @@ dist
 dist-ssr
 *.local
 
+# Banco de dados local (senhas com hash, pedidos, sessões) — nunca versionar
+/data
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
